@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KLERONEN MEDIA — Agence Web Premium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --white: #f5f3ee;
+      --cream: #ede9e0;
+      --gold: #c9a96e;
+      --gold-light: #e8d5b0;
+      --dark: #111111;
+      --gray: #888;
+      --border: rgba(201,169,110,0.2);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.5rem 4rem;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .logo span { color: var(--gold); }
+
+    nav ul {
+      list-style: none;
+      display: flex; gap: 2.5rem;
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      opacity: 0.7;
+      transition: opacity 0.3s, color 0.3s;
+    }
+
+    nav a:hover, nav a.active { opacity: 1; color: var(--gold); }
+
+    .nav-cta {
+      background: var(--gold);
+      color: var(--black) !important;
+      opacity: 1 !important;
+      padding: 0.6rem 1.5rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      transition: background 0.3s !important;
+    }
+
+    .nav-cta:hover { background: var(--gold-light) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      position: relative;
+      padding: 10rem 4rem 6rem;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 40%, rgba(201,169,110,0.08) 0%, transparent 60%),
+                  radial-gradient(ellipse at 20% 80%, rgba(201,169,110,0.05) 0%, transparent 50%);
+    }
+
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(201,169,110,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,169,110,0.04) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+    }
+
+    .hero-content { position: relative; max-width: 800px; }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 2rem;
+      border: 1px solid var(--border); padding: 0.4rem 1rem;
+    }
+
+    .hero-tag::before {
+      content: ''; width: 6px; height: 6px;
+      background: var(--gold); border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.5); }
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(3rem, 7vw, 6rem);
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 em {
+      font-style: normal;
+      color: var(--gold);
+      position: relative;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      line-height: 1.7;
+      color: rgba(245,243,238,0.6);
+      max-width: 540px;
+      margin-bottom: 3rem;
+    }
+
+    .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--black);
+      padding: 1rem 2.5rem;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.3s, transform 0.2s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+    .btn-outline {
+      border: 1px solid rgba(245,243,238,0.3);
+      color: var(--white);
+      padding: 1rem 2.5rem;
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: border-color 0.3s, color 0.3s;
+      display: inline-block;
+    }
+
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    .hero-stats {
+      position: absolute; right: 4rem; bottom: 6rem;
+      display: flex; gap: 3rem;
+    }
+
+    .stat { text-align: right; }
+
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.5rem; font-weight: 800;
+      color: var(--gold); display: block;
+    }
+
+    .stat-label {
+      font-size: 0.75rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: rgba(245,243,238,0.4);
+    }
+
+    /* ── TICKER ── */
+    .ticker {
+      background: var(--gold);
+      padding: 0.8rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ticker-inner {
+      display: inline-flex; gap: 4rem;
+      animation: ticker 20s linear infinite;
+    }
+
+    .ticker-item {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700; font-size: 0.8rem;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--black);
+    }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 8rem 4rem; }
+
+    .section-tag {
+      font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem; display: block;
+    }
+
+    h2 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: clamp(2rem, 4vw, 3.5rem);
+      line-height: 1.1; letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── SERVICES PREVIEW ── */
+    .services-preview { background: var(--dark); border-top: 1px solid var(--border); }
+
+    .services-header {
+      display: flex; justify-content: space-between;
+      align-items: flex-end; margin-bottom: 5rem;
+    }
+
+    .services-header p {
+      max-width: 400px; color: rgba(245,243,238,0.5);
+      line-height: 1.7; font-size: 1rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .service-card {
+      background: var(--dark);
+      padding: 3rem 2.5rem;
+      transition: background 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 3px; background: var(--gold);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.4s;
+    }
+
+    .service-card:hover { background: #161616; }
+    .service-card:hover::after { transform: scaleX(1); }
+
+    .service-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.7rem; letter-spacing: 0.2em;
+      color: var(--gold); opacity: 0.6; margin-bottom: 2rem;
+    }
+
+    .service-icon {
+      font-size: 2rem; margin-bottom: 1.5rem; display: block;
+    }
+
+    .service-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.15rem; font-weight: 700;
+      margin-bottom: 1rem; letter-spacing: -0.01em;
+    }
+
+    .service-card p {
+      font-size: 0.88rem; line-height: 1.7;
+      color: rgba(245,243,238,0.45);
+    }
+
+    /* ── WHY US ── */
+    .why {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8rem;
+      align-items: center;
+    }
+
+    .why-left {}
+
+    .why-left p {
+      color: rgba(245,243,238,0.55); line-height: 1.8;
+      font-size: 1rem; margin-bottom: 2.5rem;
+    }
+
+    .metrics {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+    }
+
+    .metric-item {
+      border-top: 1px solid var(--border); padding-top: 1.5rem;
+    }
+
+    .metric-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem; font-weight: 800;
+      color: var(--gold);
+    }
+
+    .metric-label {
+      font-size: 0.8rem; color: rgba(245,243,238,0.4);
+      letter-spacing: 0.05em;
+    }
+
+    .why-right {
+      display: flex; flex-direction: column; gap: 0;
+    }
+
+    .why-item {
+      border-bottom: 1px solid var(--border);
+      padding: 2rem 0;
+      display: flex; gap: 1.5rem; align-items: flex-start;
+      transition: padding-left 0.3s;
+    }
+
+    .why-item:hover { padding-left: 0.5rem; }
+
+    .why-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.7rem; color: var(--gold);
+      letter-spacing: 0.1em; padding-top: 0.2rem;
+      flex-shrink: 0;
+    }
+
+    .why-item h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem; font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .why-item p {
+      font-size: 0.85rem; color: rgba(245,243,238,0.45);
+      line-height: 1.7;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { background: var(--dark); border-top: 1px solid var(--border); }
+
+    .testimonials-header { text-align: center; margin-bottom: 5rem; }
+
+    .testimonials-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .testimonial-card {
+      background: #141414;
+      border: 1px solid var(--border);
+      padding: 2.5rem;
+    }
+
+    .stars {
+      color: var(--gold); font-size: 0.9rem;
+      letter-spacing: 0.1em; margin-bottom: 1.5rem;
+    }
+
+    .testimonial-card blockquote {
+      font-size: 0.9rem; line-height: 1.8;
+      color: rgba(245,243,238,0.65);
+      font-style: italic; margin-bottom: 2rem;
+    }
+
+    .reviewer {
+      display: flex; align-items: center; gap: 1rem;
+    }
+
+    .reviewer-avatar {
+      width: 44px; height: 44px;
+      background: var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; color: var(--black); font-size: 0.9rem;
+    }
+
+    .reviewer-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700; font-size: 0.9rem;
+    }
+
+    .reviewer-role {
+      font-size: 0.75rem; color: rgba(245,243,238,0.4);
+    }
+
+    /* ── CTA BAND ── */
+    .cta-band {
+      background: var(--gold);
+      padding: 6rem 4rem;
+      display: flex; justify-content: space-between;
+      align-items: center;
+    }
+
+    .cta-band h2 {
+      color: var(--black); max-width: 600px;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    }
+
+    .btn-dark {
+      background: var(--black);
+      color: var(--white);
+      padding: 1rem 2.5rem;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700; font-size: 0.85rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.3s;
+    }
+
+    .btn-dark:hover { background: #222; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #080808;
+      border-top: 1px solid var(--border);
+      padding: 5rem 4rem 2rem;
+    }
+
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 4rem; margin-bottom: 4rem;
+    }
+
+    .footer-brand .logo { display: block; margin-bottom: 1.5rem; font-size: 1.4rem; }
+
+    .footer-brand p {
+      font-size: 0.85rem; color: rgba(245,243,238,0.4);
+      line-height: 1.8; max-width: 280px;
+    }
+
+    .footer-col h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.5rem;
+    }
+
+    .footer-col ul { list-style: none; }
+
+    .footer-col li { margin-bottom: 0.8rem; }
+
+    .footer-col a {
+      color: rgba(245,243,238,0.45); text-decoration: none;
+      font-size: 0.85rem; transition: color 0.3s;
+    }
+
+    .footer-col a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border); padding-top: 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    .footer-bottom p {
+      font-size: 0.78rem; color: rgba(245,243,238,0.25);
+    }
+
+    .footer-bottom a { color: var(--gold); text-decoration: none; }
+
+    /* ── MOBILE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 2rem; }
+      nav ul { display: none; }
+      .hero { padding: 8rem 2rem 4rem; }
+      .hero-stats { right: 2rem; bottom: 3rem; gap: 1.5rem; }
+      .stat-num { font-size: 1.8rem; }
+      section { padding: 5rem 2rem; }
+      .services-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .why { grid-template-columns: 1fr; gap: 4rem; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .cta-band { flex-direction: column; gap: 2rem; text-align: center; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="logo">KLERONEN<span>.</span>MEDIA</a>
+  <ul>
+    <li><a href="index.html" class="active">Accueil</a></li>
+    <li><a href="services.html">Nos Services</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Audit Gratuit</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Agence Web Premium</div>
+    <h1>Votre présence<br>digitale <em>réinventée.</em></h1>
+    <p class="hero-sub">
+      Nous créons des sites web qui captivent, convertissent et dominent. Pas des templates. Des œuvres digitales sur‑mesure, conçues pour propulser votre marque.
+    </p>
+    <div class="hero-actions">
+      <a href="contact.html" class="btn-primary">Démarrer un projet</a>
+      <a href="services.html" class="btn-outline">Nos services →</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">+80</span>
+      <span class="stat-label">Projets livrés</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">5★</span>
+      <span class="stat-label">Note clients</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">3×</span>
+      <span class="stat-label">ROI moyen</span>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">Création de site web</span>
+    <span class="ticker-item">✦</span>
+    <span class="ticker-item">Référencement SEO</span>
+    <span class="ticker-item">✦</span>
+    <span class="ticker-item">Identité visuelle</span>
+    <span class="ticker-item">✦</span>
+    <span class="ticker-item">E-commerce</span>
+    <span class="ticker-item">✦</span>
+    <span class="ticker-item">Web design</span>
+    <span class="ticker-item">✦</span>
+    <span class="ticker-item">Stratégie digitale</span>
+    <span class="ticker-item">✦</span>
+    <span class="ticker-item">Création de site web</span>
+    <span class="ticker-item">✦</span>
+    <span class="ticker-item">Référencement SEO</span>
+    <span class="ticker-item">✦</span>
+    <span class="ticker-item">Identité visuelle</span>
+    <span class="ticker-item">✦</span>
+    <span class="ticker-item">E-commerce</span>
+    <span class="ticker-item">✦</span>
+    <span class="ticker-item">Web design</span>
+    <span class="ticker-item">✦</span>
+    <span class="ticker-item">Stratégie digitale</span>
+    <span class="ticker-item">✦</span>
+  </div>
+</div>
+
+<!-- SERVICES PREVIEW -->
+<section class="services-preview">
+  <div class="services-header">
+    <div>
+      <span class="section-tag">— Ce que nous faisons</span>
+      <h2>Des solutions digitales<br>qui <em style="color:var(--gold);font-style:normal">performent.</em></h2>
+    </div>
+    <p>Chaque projet est unique. Nous adaptons notre expertise à vos objectifs pour des résultats mesurables et durables.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <span class="service-icon">🌐</span>
+      <h3>Création de Site Web</h3>
+      <p>Sites vitrine, institutionnels, portfolios — conçus pour convertir vos visiteurs en clients dès la première visite.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <span class="service-icon">🛒</span>
+      <h3>E-commerce</h3>
+      <p>Boutiques en ligne sur-mesure, rapides et optimisées pour maximiser vos ventes et fidéliser votre clientèle.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <span class="service-icon">🔍</span>
+      <h3>Référencement SEO</h3>
+      <p>Stratégies SEO qui vous positionnent durablement en première page de Google et captent un trafic qualifié.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <span class="service-icon">✦</span>
+      <h3>Identité Visuelle</h3>
+      <p>Logo, charte graphique et branding complet pour une image de marque puissante et mémorable.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section>
+  <div class="why">
+    <div class="why-left">
+      <span class="section-tag">— Pourquoi nous choisir</span>
+      <h2>On ne fait pas<br>du beau.<br>On fait du <em style="color:var(--gold);font-style:normal">rentable.</em></h2>
+      <p>Chez KLERONEN MEDIA, chaque décision de design est guidée par un objectif : générer des résultats concrets pour votre entreprise.</p>
+      <div class="metrics">
+        <div class="metric-item">
+          <div class="metric-num">+200%</div>
+          <div class="metric-label">Trafic organique moyen</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-num">3×</div>
+          <div class="metric-label">Leads générés</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-num">98%</div>
+          <div class="metric-label">Clients satisfaits</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-num">10+</div>
+          <div class="metric-label">Années d'expérience</div>
+        </div>
+      </div>
+    </div>
+    <div class="why-right">
+      <div class="why-item">
+        <span class="why-num">01</span>
+        <div>
+          <h3>Approche sur-mesure</h3>
+          <p>Zéro template préfabriqué. Chaque site est une création unique, pensée pour votre marché et vos objectifs.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <span class="why-num">02</span>
+        <div>
+          <h3>Expertise SEO intégrée</h3>
+          <p>Le référencement est intégré dès la conception, pas ajouté en surface. Vos pages sont architecturées pour Google.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <span class="why-num">03</span>
+        <div>
+          <h3>Performance technique</h3>
+          <p>Sites ultra-rapides, sécurisés, et accessibles sur tous les appareils. Les standards techniques au service du business.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <span class="why-num">04</span>
+        <div>
+          <h3>Suivi et formation</h3>
+          <p>On vous forme à gérer votre site en autonomie et on assure un suivi continu de vos performances.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="testimonials-header">
+    <span class="section-tag">— Témoignages clients</span>
+    <h2>Ils ont transformé leur<br>présence digitale avec nous.</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <blockquote>« KLERONEN MEDIA a su créer un site qui nous ressemble vraiment. Le résultat dépasse toutes nos attentes, notre taux de conversion a triplé en deux mois. »</blockquote>
+      <div class="reviewer">
+        <div class="reviewer-avatar">ML</div>
+        <div>
+          <div class="reviewer-name">Marie Lefebvre</div>
+          <div class="reviewer-role">Fondatrice @StudioML</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <blockquote>« Une équipe réactive, créative et professionnelle. Notre boutique en ligne a été livrée dans les délais et génère des ventes dès le premier jour. Je recommande vivement ! »</blockquote>
+      <div class="reviewer">
+        <div class="reviewer-avatar">TC</div>
+        <div>
+          <div class="reviewer-name">Thomas Charrier</div>
+          <div class="reviewer-role">CEO @ModeBoutique</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <blockquote>« Depuis la refonte de notre site par KLERONEN MEDIA, nous recevons +300% de demandes organiques. L'investissement s'est rentabilisé en moins de 3 mois. »</blockquote>
+      <div class="reviewer">
+        <div class="reviewer-avatar">SR</div>
+        <div>
+          <div class="reviewer-name">Sophie Renaud</div>
+          <div class="reviewer-role">Directrice @CabinetSR</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <h2>Prêt à dominer votre marché<br>avec un site qui performe ?</h2>
+  <a href="contact.html" class="btn-dark">Démarrer maintenant →</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">KLERONEN<span>.</span>MEDIA</a>
+      <p>Agence web premium spécialisée dans la création de sites sur-mesure, le SEO et l'identité visuelle. Votre partenaire digital pour une croissance durable.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="services.html">Création de site web</a></li>
+        <li><a href="services.html">E-commerce</a></li>
+        <li><a href="services.html">Référencement SEO</a></li>
+        <li><a href="services.html">Identité visuelle</a></li>
+        <li><a href="services.html">Maintenance</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Agence</h4>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="services.html">Nos services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:hello@kleronen.media">hello@kleronen.media</a></li>
+        <li><a href="tel:+15140000000">+1 (514) 000-0000</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024–2025 KLERONEN MEDIA. Tous droits réservés.</p>
+    <p>Fait avec passion par <a href="#">KLERONEN MEDIA</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
